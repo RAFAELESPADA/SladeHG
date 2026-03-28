@@ -66,6 +66,7 @@ import me.VideoSRC.comandos.CMDTimer;
 import me.VideoSRC.comandos.CMDWatch;
 import me.VideoSRC.comandos.ClearDrops;
 import me.VideoSRC.comandos.GiveCoins;
+import me.VideoSRC.comandos.PlayerGroup;
 import me.VideoSRC.comandos.TagCommand;
 import me.VideoSRC.comandos.Vanish;
 import me.VideoSRC.eventos.Compass;
@@ -243,6 +244,11 @@ public class Main extends JavaPlugin implements Listener , PluginMessageListener
 	        getServer().getPluginManager().disablePlugin(this);
 	        return;
 	    }
+		if (me.VideoSRC.comandos.PlayerGroup.getRoles().isEmpty()) {
+			for (PlayerGroup v : PlayerGroup.values()) {
+		    PlayerGroup.getRoles().add(v);
+		    }
+		}
 		new BukkitRunnable() {
 
 			private long tick;
@@ -300,7 +306,8 @@ public class Main extends JavaPlugin implements Listener , PluginMessageListener
 		SistemaPontos.CarregarDinheiro();
 		BorderBlocks.GerarBorda();
 		instance = this;
-	}
+		}
+	
 
 	public static void deletarMundo(File dir) {
 		if (dir.isDirectory()) {

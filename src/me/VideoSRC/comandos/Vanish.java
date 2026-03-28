@@ -18,7 +18,7 @@ public class Vanish implements CommandExecutor {
         Player player = (Player) sender;
         if (command.getName().equalsIgnoreCase("vanish") || command.getName().equalsIgnoreCase("v")  || command.getName().equalsIgnoreCase("admin")) {
             if (!player.hasPermission("kombo.cmd.report")) {
-                player.sendMessage("§cVocê Não tem permiss§o");
+                player.sendMessage("§cVocê Não tem permissão");
                 return true;
             }
             if (!VanishUtil.has(player.getName())) {

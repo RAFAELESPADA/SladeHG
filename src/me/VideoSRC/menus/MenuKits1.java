@@ -567,7 +567,7 @@ import me.VideoSRC.api.Strings;
 			/* 435 */ ArrayList<String> descpyro = new ArrayList();
 			/* 436 */
 			/* 437 */ descpyro.add(ChatColor.GRAY + "§7Se teleporte com um");
-			/* 438 */ descpyro.add(ChatColor.GRAY + "§7Trov§o");
+			/* 438 */ descpyro.add(ChatColor.GRAY + "§7Trovão");
 			/* 439 */ metapyro.setLore(descpyro);
 			/* 440 */ pyro.setItemMeta(metapyro);
 			/* 441 */ inv.addItem(new ItemStack[] { pyro });

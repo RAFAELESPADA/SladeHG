@@ -115,12 +115,12 @@ public class Shop
         return;
       }
     if ((inv.getName().equals(shop.getName())) && (p.hasPermission("role.vip") && (!(clicked.getType() == Material.BARRIER)) && (!(clicked.getType() == Material.STAINED_GLASS_PANE) && inv.getTitle().equals("§cLoja de kits")))) {
-    	p.sendMessage("§e[HG] §cVocê j§ tem todos os kits!");
+    	p.sendMessage("§e[HG] §cVocê já tem todos os kits!");
     	p.closeInventory();
     	return;
     }
     if ((inv.getName().equals(shop.getName()) && p.hasPermission("hg.kit." + ChatColor.stripColor(e.getCurrentItem().getItemMeta().getDisplayName())) && inv.getTitle().equals("§cLoja de kits") && (!(clicked.getType() == Material.BARRIER)))) {
-    		p.sendMessage("§e[HG] §cVocê j§ tem esse kit!");
+    		p.sendMessage("§e[HG] §cVocê já tem esse kit!");
       		p.closeInventory();
       		return;
     	}

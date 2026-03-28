@@ -28,7 +28,7 @@ static {
                           player -> Bukkit.getPlayer(player) != null
                   ).forEach(username ->  {
                       Player player = Bukkit.getPlayer(username);
-                      sendActionBarWithoutCheck(player, "§aVocê est§ invis§vel para os jogadores. §f(§a" + players.size() + " §fstaffs no modo Vanish)");
+                      sendActionBarWithoutCheck(player, "§aVocê está invisível para os jogadores. §f(§a" + players.size() + " §fstaffs no modo Vanish)");
                           Bukkit.getOnlinePlayers().forEach(online -> {
                               if (!online.hasPermission("kombo.cmd.report")) {
                                   online.hidePlayer(player);

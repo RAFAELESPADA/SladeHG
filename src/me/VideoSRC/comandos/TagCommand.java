@@ -3,6 +3,7 @@ package me.VideoSRC.comandos;
 
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -25,40 +26,76 @@ import net.luckperms.api.node.NodeType;
 import net.luckperms.api.node.types.PrefixNode;
 import net.luckperms.api.query.QueryOptions;
 
-
 public class TagCommand implements CommandExecutor {
 
+	Map<String, Long> cooldowns = new HashMap<String, Long>();
 
+	  public static HashMap<Player , String> tagatual = new HashMap();
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (!(sender instanceof Player)) {
             return true;
         }
+        if (Bukkit.getPluginManager().getPlugin("LB_Anunciar") != null) {
+        	
+             if (args.length == 0) {
+                 sender.sendMessage("§cPara escolher uma tag padrão use /tag <Tag>, para escolher uma especial use o menu");
+                 Bukkit.dispatchCommand(sender, "ytags:tag");
+        }
+        }
+        if (Bukkit.getPluginManager().isPluginEnabled("TAB")) {
        SortingManager S =  TabAPI.getInstance().getSortingManager();
+        }
         LuckPerms api = LuckPermsProvider.get();
-        TabAPI apitab = TabAPI.getInstance();
+       
         Player player = (Player) sender;
         Set<Group> groups = api.getGroupManager().getLoadedGroups();
-    	List<String> groupsList = new ArrayList<>();
         if (args.length == 0) {
+        	List<String> groupsList = new ArrayList<>();
+
+            StringBuilder tags = new StringBuilder();
+            PlayerGroup[] values;
+            for (int length = (values = PlayerGroup.values()).length, i = 0; i < length; ++i) {
+                final PlayerGroup tag2 = values[i];
+                if (player.hasPermission(tag2.getPermission())) {
+                    tags.append((tags.length() == 0) ? "" : "§f, ").append(tag2.getColor()).append(tag2.getName().replace("plus", "+"));
+                }
+            }
+            player.sendMessage("§aSuas tags disponíveis são: " + tags);
         	
-        	       
-        	for(Group group : groups) {
-        	    groupsList.add(group.getName());
-        	}
-
-            player.sendMessage("§cUtilize: /tag <Tag>");
-            return true;
+        	
+    
+        	return true;
         }
 
 
-        if (!player.hasPermission("helix.tag." + args[0])) {
-            player.sendMessage("§cVocê Não tem permiss§o.");
-            return true;
-        }
+        	
+        
        
+Player p = (Player)sender;
+
+
+            
+        
+
+if (!Bukkit.getPluginManager().isPluginEnabled("TAB")) {
+    sender.sendMessage("§cEsse comando está desativado nesta parte do servidor.");
+    return true;
+     }
+        if (!player.hasPermission("tag." + args[0])) {
+            player.sendMessage("§cVocê não tem essa tag ou ela não existe.");
+            return true;
+        }
+        if (cooldowns.containsKey(player.getName() + "EPT")) {
+            if (cooldowns.get(player.getName() + "EPT") > System.currentTimeMillis()) {
+                long timeleft = (cooldowns.get(player.getName() + "EPT") - System.currentTimeMillis()) / 1000;
+                player.sendMessage(ChatColor.RED + "Espere " + timeleft +" segundos para mudar sua tag novamente!");
+                return true;
+            }
+        }
 
 try {
+	
         String prefix = api.getGroupManager().getGroup(args[0]).getCachedData().getMetaData().getPrefix();
 
         // Get an OfflinePlayer object for the player
@@ -83,16 +120,25 @@ try {
 
             // Add the node to the user.
             user.data().add(node);
-
+            
             // Tell the sender.
-            sender.sendMessage("§a§lTAG: §fa sua tag foi alterada para " + ChatColor.RESET + prefix.replace("&", "§"));
+            cooldowns.put(player.getName() + "EPT", System.currentTimeMillis() + 7 * 1000);
+            sender.sendMessage("§a§lTAG: §fSua tag foi alterada para " + (args[0].equalsIgnoreCase("Membro") || (args[0].equalsIgnoreCase("default")) ? "§7[Membro]" : ChatColor.RESET + prefix.replace("&", "§")));
+            if (Bukkit.getPluginManager().isPluginEnabled("TAB")) {
+            	   TabAPI apitab = TabAPI.getInstance();
             apitab.getPlayer(player.getName()).setTemporaryGroup(args[0]);
+            tagatual.put(player, args[0]);
+            }
             Bukkit.getConsoleSender().sendMessage(player.getName() + " alterou a tag para " + args[0]);
         });
 } catch (NullPointerException e) {
-	sender.sendMessage(ChatColor.RED + "§4§lTAG: Tag Não encontrada!");
+	sender.sendMessage(ChatColor.RED + "§cVocê não tem essa tag ou ela não existe.");
 }
 
-        return true;
+     
+
+        
+		return false;
+    
     }
 }
